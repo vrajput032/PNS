@@ -206,8 +206,7 @@ ul { list-style: none; padding-left: 0; margin-bottom: 0; }
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   max-width: 100%;
-  overflow-x: clip;
-  overflow-y: visible;
+  overflow: visible;
 }
 
 .header-inner {
@@ -215,57 +214,30 @@ ul { list-style: none; padding-left: 0; margin-bottom: 0; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 6px;
+  padding-bottom: 6px;
   min-width: 0;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  line-height: 1.1;
-  min-width: 0;
-}
-
-.brand-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
   flex-shrink: 0;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--navy), var(--navy-light));
-  color: var(--gold-light);
-  font-family: var(--font-head);
-  font-weight: 800;
-  font-size: 0.8rem;
-  letter-spacing: 0.5px;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-  min-width: 0;
+.brand-mark {
+  display: block;
+  width: auto;
+  height: 60px;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
 }
 
-.brand-name {
-  font-family: var(--font-head);
-  font-weight: 800;
-  font-size: clamp(0.95rem, 3.5vw, 1.3rem);
-  letter-spacing: 0.4px;
-  color: var(--navy);
-  white-space: nowrap;
-}
-
-.brand-tag {
-  font-size: 0.65rem;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--gray-text);
-  margin-top: 2px;
+@media (min-width: 992px) {
+  .brand-mark {
+    height: 72px;
+  }
 }
 
 .nav {
@@ -363,18 +335,14 @@ ul { list-style: none; padding-left: 0; margin-bottom: 0; }
 
 @media (min-width: 992px) {
   .header-inner {
-    padding-top: 16px;
-    padding-bottom: 16px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   .nav-toggle,
   .mobile-nav {
     display: none !important;
   }
-}
-
-@media (max-width: 991.98px) {
-  .brand-tag { display: none; }
 }
 
 /* Hero */
@@ -711,6 +679,103 @@ ul { list-style: none; padding-left: 0; margin-bottom: 0; }
   font-size: 0.9rem;
   color: var(--gray-text);
   margin-bottom: 0;
+}
+
+/* Featured product */
+.product-feature {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--off-white);
+  padding: 28px 20px;
+  margin-bottom: 32px;
+}
+
+.product-photo {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.product-photo img {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.product-feature-title {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.product-feature-desc {
+  color: var(--gray-text);
+  margin-bottom: 16px;
+}
+
+.product-specs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+}
+
+.product-specs li {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.product-specs .check {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .product-feature { padding: 40px; }
+  .product-feature-title { font-size: 1.85rem; }
+}
+
+/* Enquiry form */
+.enquiry { background: var(--off-white); }
+
+.enquiry-form {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 18px;
+}
+
+.enquiry-form .form-label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+
+.enquiry-form .form-control {
+  border-radius: 10px;
+  border-color: #dcdad3;
+  padding: 10px 14px;
+}
+
+.enquiry-form .form-control:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 0.2rem rgba(212, 160, 23, 0.2);
+}
+
+.enquiry-status { font-size: 0.92rem; }
+.enquiry-status.is-success { color: #1d7a3d; }
+.enquiry-status.is-error { color: #b42318; }
+
+@media (min-width: 768px) {
+  .enquiry-form { padding: 36px; }
 }
 
 /* Why Us */
