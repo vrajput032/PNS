@@ -222,26 +222,69 @@ ul { list-style: none; padding-left: 0; margin-bottom: 0; }
 .brand {
   display: flex;
   align-items: center;
+  gap: 10px;
   flex-shrink: 0;
+  color: var(--navy);
+  text-decoration: none;
 }
 
 .brand-mark {
   display: block;
   width: auto;
-  height: 60px;
+  height: 46px;
   max-width: none;
-  object-fit: contain;
-  object-position: left center;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-name {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 1.5px;
+  color: var(--navy);
+}
+
+.brand-sub {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 3px;
+}
+
+.brand-tag {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.55rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--gray-text);
+  margin-top: 4px;
 }
 
 @media (min-width: 992px) {
-  .brand-mark {
-    height: 72px;
-  }
+  .brand-mark { height: 54px; }
+  .brand-name { font-size: 1.8rem; }
+  .brand-sub { font-size: 0.72rem; letter-spacing: 3.6px; }
+  .brand-tag { font-size: 0.6rem; letter-spacing: 1px; }
 }
 
 .nav {
-  gap: 28px;
+  gap: 18px;
+}
+
+.nav a { white-space: nowrap; }
+
+@media (min-width: 1200px) {
+  .nav { gap: 28px; }
 }
 
 .nav a {
@@ -741,6 +784,79 @@ ul { list-style: none; padding-left: 0; margin-bottom: 0; }
   .product-feature { padding: 40px; }
   .product-feature-title { font-size: 1.85rem; }
 }
+
+/* Brand compatibility */
+.brand-compat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--gray-text);
+  margin: -6px 0 22px;
+}
+
+.brand-compat strong { color: var(--navy); margin-right: 2px; }
+
+.brand-chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: #fff8e6;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+/* CNC job work */
+.cnc-work { background: var(--off-white); }
+
+.section-intro {
+  max-width: 720px;
+  margin: -16px auto 32px;
+  color: var(--gray-text);
+}
+
+/* FAQ */
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  margin-bottom: 12px;
+  padding: 0 20px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-head);
+  font-weight: 600;
+  padding: 16px 28px 16px 0;
+  position: relative;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+
+.faq-item[open] summary::after { content: '\2212'; }
+
+.faq-item p {
+  color: var(--gray-text);
+  padding-bottom: 16px;
+  margin: 0;
+}
+
+.faq-item a { color: var(--gold); font-weight: 600; }
 
 /* Enquiry form */
 .enquiry { background: var(--off-white); }
